@@ -47,4 +47,9 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
-
+.flutter-plugins
+.flutter-plugins-dependencies
+/pubspec.lock
+/build/
+/coverage/
+/.dart_tool/
