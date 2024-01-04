@@ -6,5 +6,5 @@ buildMobileCommonsCI {
     branch = 'main'
     project = 'fos'
     enableSonarScanFor = 'mobile-app'
-    enableCoverage = false
+    enableCoverage = true
 }
