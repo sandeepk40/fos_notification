@@ -17,12 +17,14 @@ mixin NotificationsDelegate {
 /// An implementation of [NotificationsPlatform] that uses method channels.
 class MethodChannelNotifications extends NotificationsPlatform {
   /// The method channel used to interact with the native platform.
-  late NotificationsDelegate? _delegate;
+  final MethodChannel methodChannel;
+  NotificationsDelegate? _delegate;
 
-  final MethodChannel methodChannel =
-      const MethodChannel("com.mahindra.mmfosl/notifications");
+  MethodChannelNotifications({required this.methodChannel}) {
+    _startListingForMethodChannelCallback();
+  }
 
-  MethodChannelNotifications() {
+  void _startListingForMethodChannelCallback() {
     methodChannel.setMethodCallHandler((call) async {
       if (kDebugMode) {
         print("Just received ${call.method} from platform");
@@ -90,4 +92,7 @@ class MethodChannelNotifications extends NotificationsPlatform {
             .invokeMethod<bool>("isRegisteredForNotifications") ??
         false;
   }
+
+  @visibleForTesting
+  NotificationsDelegate? get delegate => _delegate;
 }

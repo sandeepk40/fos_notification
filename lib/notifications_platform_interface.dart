@@ -1,3 +1,4 @@
+import "package:flutter/services.dart";
 import "package:plugin_platform_interface/plugin_platform_interface.dart";
 
 import "notifications.dart";
@@ -9,7 +10,8 @@ abstract class NotificationsPlatform extends PlatformInterface {
 
   static final Object _token = Object();
 
-  static NotificationsPlatform _instance = MethodChannelNotifications();
+  static NotificationsPlatform _instance = MethodChannelNotifications(
+      methodChannel: MethodChannel("com.mahindra.mmfosl/notifications"));
 
   /// The default instance of [NotificationsPlatform] to use.
   ///

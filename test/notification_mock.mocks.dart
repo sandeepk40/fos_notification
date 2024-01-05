@@ -3,12 +3,13 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i4;
+import 'dart:async' as _i5;
 
+import 'package:flutter/services.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:notifications/notifications.dart' as _i5;
-import 'package:notifications/notifications_method_channel.dart' as _i3;
-import 'package:notifications/notifications_platform_interface.dart' as _i2;
+import 'package:notifications/notifications.dart' as _i6;
+import 'package:notifications/notifications_method_channel.dart' as _i4;
+import 'package:notifications/notifications_platform_interface.dart' as _i3;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -21,17 +22,38 @@ import 'package:notifications/notifications_platform_interface.dart' as _i2;
 // ignore_for_file: camel_case_types
 // ignore_for_file: subtype_of_sealed_class
 
+class _FakeMethodCodec_0 extends _i1.SmartFake implements _i2.MethodCodec {
+  _FakeMethodCodec_0(
+    Object parent,
+    Invocation parentInvocation,
+  ) : super(
+          parent,
+          parentInvocation,
+        );
+}
+
+class _FakeBinaryMessenger_1 extends _i1.SmartFake
+    implements _i2.BinaryMessenger {
+  _FakeBinaryMessenger_1(
+    Object parent,
+    Invocation parentInvocation,
+  ) : super(
+          parent,
+          parentInvocation,
+        );
+}
+
 /// A class which mocks [NotificationsPlatform].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockNotificationsPlatform extends _i1.Mock
-    implements _i2.NotificationsPlatform {
+    implements _i3.NotificationsPlatform {
   MockNotificationsPlatform() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  void setCallBack(_i3.NotificationsDelegate? delegate) => super.noSuchMethod(
+  void setCallBack(_i4.NotificationsDelegate? delegate) => super.noSuchMethod(
         Invocation.method(
           #setCallBack,
           [delegate],
@@ -40,52 +62,52 @@ class MockNotificationsPlatform extends _i1.Mock
       );
 
   @override
-  _i4.Future<_i5.NotificationPermissionStatus> getPermissionStatus() =>
+  _i5.Future<_i6.NotificationPermissionStatus> getPermissionStatus() =>
       (super.noSuchMethod(
         Invocation.method(
           #getPermissionStatus,
           [],
         ),
-        returnValue: _i4.Future<_i5.NotificationPermissionStatus>.value(
-            _i5.NotificationPermissionStatus.notDetermined),
-      ) as _i4.Future<_i5.NotificationPermissionStatus>);
+        returnValue: _i5.Future<_i6.NotificationPermissionStatus>.value(
+            _i6.NotificationPermissionStatus.notDetermined),
+      ) as _i5.Future<_i6.NotificationPermissionStatus>);
 
   @override
-  _i4.Future<_i5.NotificationPermissionStatus>
+  _i5.Future<_i6.NotificationPermissionStatus>
       requestForNotificationPermission() => (super.noSuchMethod(
             Invocation.method(
               #requestForNotificationPermission,
               [],
             ),
-            returnValue: _i4.Future<_i5.NotificationPermissionStatus>.value(
-                _i5.NotificationPermissionStatus.notDetermined),
-          ) as _i4.Future<_i5.NotificationPermissionStatus>);
+            returnValue: _i5.Future<_i6.NotificationPermissionStatus>.value(
+                _i6.NotificationPermissionStatus.notDetermined),
+          ) as _i5.Future<_i6.NotificationPermissionStatus>);
 
   @override
-  _i4.Future<void> registerForNotification() => (super.noSuchMethod(
+  _i5.Future<void> registerForNotification() => (super.noSuchMethod(
         Invocation.method(
           #registerForNotification,
           [],
         ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+        returnValue: _i5.Future<void>.value(),
+        returnValueForMissingStub: _i5.Future<void>.value(),
+      ) as _i5.Future<void>);
 
   @override
-  _i4.Future<bool> isRegisteredForNotifications() => (super.noSuchMethod(
+  _i5.Future<bool> isRegisteredForNotifications() => (super.noSuchMethod(
         Invocation.method(
           #isRegisteredForNotifications,
           [],
         ),
-        returnValue: _i4.Future<bool>.value(false),
-      ) as _i4.Future<bool>);
+        returnValue: _i5.Future<bool>.value(false),
+      ) as _i5.Future<bool>);
 }
 
 /// A class which mocks [NotificationsDelegate].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockNotificationsDelegate extends _i1.Mock
-    implements _i3.NotificationsDelegate {
+    implements _i4.NotificationsDelegate {
   MockNotificationsDelegate() {
     _i1.throwOnMissingStub(this);
   }
@@ -117,4 +139,112 @@ class MockNotificationsDelegate extends _i1.Mock
         ),
         returnValueForMissingStub: null,
       );
+}
+
+/// A class which mocks [MethodChannel].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockMethodChannel extends _i1.Mock implements _i2.MethodChannel {
+  MockMethodChannel() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  String get name => (super.noSuchMethod(
+        Invocation.getter(#name),
+        returnValue: '',
+      ) as String);
+
+  @override
+  _i2.MethodCodec get codec => (super.noSuchMethod(
+        Invocation.getter(#codec),
+        returnValue: _FakeMethodCodec_0(
+          this,
+          Invocation.getter(#codec),
+        ),
+      ) as _i2.MethodCodec);
+
+  @override
+  _i2.BinaryMessenger get binaryMessenger => (super.noSuchMethod(
+        Invocation.getter(#binaryMessenger),
+        returnValue: _FakeBinaryMessenger_1(
+          this,
+          Invocation.getter(#binaryMessenger),
+        ),
+      ) as _i2.BinaryMessenger);
+
+  @override
+  _i5.Future<T?> invokeMethod<T>(
+    String? method, [
+    dynamic arguments,
+  ]) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #invokeMethod,
+          [
+            method,
+            arguments,
+          ],
+        ),
+        returnValue: _i5.Future<T?>.value(),
+      ) as _i5.Future<T?>);
+
+  @override
+  _i5.Future<List<T>?> invokeListMethod<T>(
+    String? method, [
+    dynamic arguments,
+  ]) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #invokeListMethod,
+          [
+            method,
+            arguments,
+          ],
+        ),
+        returnValue: _i5.Future<List<T>?>.value(),
+      ) as _i5.Future<List<T>?>);
+
+  @override
+  _i5.Future<Map<K, V>?> invokeMapMethod<K, V>(
+    String? method, [
+    dynamic arguments,
+  ]) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #invokeMapMethod,
+          [
+            method,
+            arguments,
+          ],
+        ),
+        returnValue: _i5.Future<Map<K, V>?>.value(),
+      ) as _i5.Future<Map<K, V>?>);
+
+  @override
+  void setMethodCallHandler(
+          _i5.Future<dynamic> Function(_i2.MethodCall)? handler) =>
+      super.noSuchMethod(
+        Invocation.method(
+          #setMethodCallHandler,
+          [handler],
+        ),
+        returnValueForMissingStub: null,
+      );
+}
+
+/// A class which mocks [MethodCall].
+///
+/// See the documentation for Mockito's code generation for more information.
+// ignore: must_be_immutable
+class MockMethodCall extends _i1.Mock implements _i2.MethodCall {
+  MockMethodCall() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  String get method => (super.noSuchMethod(
+        Invocation.getter(#method),
+        returnValue: '',
+      ) as String);
 }
