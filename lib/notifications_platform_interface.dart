@@ -27,7 +27,10 @@ abstract class NotificationsPlatform extends PlatformInterface {
   void setCallBack(NotificationsDelegate delegate);
 
   Future<NotificationPermissionStatus> getPermissionStatus();
+
   Future<NotificationPermissionStatus> requestForNotificationPermission();
+
   Future<void> registerForNotification();
+
   Future<bool> isRegisteredForNotifications();
 }

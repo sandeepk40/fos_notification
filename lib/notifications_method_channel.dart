@@ -19,8 +19,7 @@ class MethodChannelNotifications extends NotificationsPlatform {
   /// The method channel used to interact with the native platform.
   late NotificationsDelegate? _delegate;
 
-  @visibleForTesting
-  final methodChannel =
+  final MethodChannel methodChannel =
       const MethodChannel("com.mahindra.mmfosl/notifications");
 
   MethodChannelNotifications() {

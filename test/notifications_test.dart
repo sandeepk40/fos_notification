@@ -1,62 +1,70 @@
-import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:mockito/mockito.dart";
 import "package:notifications/notifications.dart";
-import "package:notifications/notifications_method_channel.dart";
-import "package:notifications/notifications_platform_interface.dart";
-import "package:plugin_platform_interface/plugin_platform_interface.dart";
 
-class MockNotificationsPlatform
-    with MockPlatformInterfaceMixin
-    implements NotificationsPlatform {
-  @override
-  Future<NotificationPermissionStatus> getPermissionStatus() {
-    // TODO: implement getPermissionStatus
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<bool> registerForNotification() {
-    // TODO: implement registerForRemoteNotification
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<NotificationPermissionStatus> requestForNotificationPermission() {
-    // TODO: implement requestForNotificationPermission
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<bool> isRegisteredForNotifications() {
-    // TODO: implement isRegisteredForNotifications
-    throw UnimplementedError();
-  }
-
-  @override
-  void setCallBack(NotificationsDelegate delegate) {
-    // TODO: implement setCallBack
-  }
-
-  // @override
-  Future<void> testAadharSecureCode(String qrCodeData) {
-    // TODO: implement testAadharSecureCode
-    throw UnimplementedError();
-  }
-}
+import "notification_mock.mocks.dart";
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
-  final NotificationsPlatform initialPlatform = NotificationsPlatform.instance;
+  setUp(() {});
 
-  test("$MethodChannelNotifications is the default instance", () {
-    expect(initialPlatform, isInstanceOf<MethodChannelNotifications>());
+  test("test setting notification callback delegate", () {
+    MockNotificationsPlatform platform = MockNotificationsPlatform();
+    MockNotificationsDelegate delegate = MockNotificationsDelegate();
+    Notifications notifications = Notifications(platform: platform);
+    when(platform.setCallBack(delegate)).thenAnswer((realInvocation) {});
+    notifications.setNotificationCallback(delegate);
+    verify(platform.setCallBack(delegate)).called(1);
   });
 
-  test("getPermissionStatus", () async {
-    // Notifications notificationsPlugin = Notifications();
-    MockNotificationsPlatform fakePlatform = MockNotificationsPlatform();
-    NotificationsPlatform.instance = fakePlatform;
+  test("test get permission status", () async {
+    MockNotificationsPlatform platform = MockNotificationsPlatform();
+    Notifications notifications = Notifications(platform: platform);
+    when(platform.getPermissionStatus()).thenAnswer((realInvocation) =>
+        Future.value(NotificationPermissionStatus.authorized));
+    NotificationPermissionStatus status =
+        await notifications.getPermissionStatus();
+    expect(status, NotificationPermissionStatus.authorized);
+    verify(platform.getPermissionStatus()).called(1);
+  });
 
-    // expect(await notificationsPlugin.getPermissionStatus(), 'Completed');
+  test("test request for permission", () async {
+    MockNotificationsPlatform platform = MockNotificationsPlatform();
+    Notifications notifications = Notifications(platform: platform);
+    when(platform.requestForNotificationPermission()).thenAnswer(
+        (realInvocation) =>
+            Future.value(NotificationPermissionStatus.authorized));
+    NotificationPermissionStatus status =
+        await notifications.requestForNotificationPermission();
+    expect(status, NotificationPermissionStatus.authorized);
+    verify(platform.requestForNotificationPermission()).called(1);
+  });
+
+  test("test register for permission", () async {
+    MockNotificationsPlatform platform = MockNotificationsPlatform();
+    Notifications notifications = Notifications(platform: platform);
+    when(platform.registerForNotification())
+        .thenAnswer((realInvocation) => Future.value());
+    await notifications.registerForRemoteNotification();
+    verify(platform.registerForNotification()).called(1);
+  });
+
+  test("test is Registered for permission with true", () async {
+    MockNotificationsPlatform platform = MockNotificationsPlatform();
+    Notifications notifications = Notifications(platform: platform);
+    when(platform.isRegisteredForNotifications())
+        .thenAnswer((realInvocation) => Future.value(true));
+    bool status = await notifications.isRegisteredForNotifications();
+    expect(status, true);
+    verify(platform.isRegisteredForNotifications()).called(1);
+  });
+
+  test("test is Registered for permission with false", () async {
+    MockNotificationsPlatform platform = MockNotificationsPlatform();
+    Notifications notifications = Notifications(platform: platform);
+    when(platform.isRegisteredForNotifications())
+        .thenAnswer((realInvocation) => Future.value(false));
+    bool status = await notifications.isRegisteredForNotifications();
+    expect(status, false);
+    verify(platform.isRegisteredForNotifications()).called(1);
   });
 }

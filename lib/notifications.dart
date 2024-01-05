@@ -2,24 +2,28 @@ import "notifications_method_channel.dart";
 import "notifications_platform_interface.dart";
 
 class Notifications {
+  final NotificationsPlatform platform;
+
+  Notifications({required this.platform});
+
   void setNotificationCallback(NotificationsDelegate delegate) {
-    NotificationsPlatform.instance.setCallBack(delegate);
+    platform.setCallBack(delegate);
   }
 
   Future<NotificationPermissionStatus> getPermissionStatus() {
-    return NotificationsPlatform.instance.getPermissionStatus();
+    return platform.getPermissionStatus();
   }
 
   Future<NotificationPermissionStatus> requestForNotificationPermission() {
-    return NotificationsPlatform.instance.requestForNotificationPermission();
+    return platform.requestForNotificationPermission();
   }
 
   Future<void> registerForRemoteNotification() async {
-    NotificationsPlatform.instance.registerForNotification();
+    platform.registerForNotification();
   }
 
   Future<bool> isRegisteredForNotifications() async {
-    return NotificationsPlatform.instance.isRegisteredForNotifications();
+    return platform.isRegisteredForNotifications();
   }
 }
 
