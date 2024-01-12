@@ -7,4 +7,5 @@ buildMobileCommonsCI {
     project = 'fos'
     enableSonarScanFor = 'mobile-app'
     enableCoverage = true
+    enableGitleaksScan = true
 }
