@@ -51,5 +51,6 @@
   "EKYC_CERTIFICATE_DOWNLOAD_URL": "https://cauth.fincarebank.in/fsfb25uat/",
   "EKYC_API_KEY": "sample_ekyc_key",
   "EKYC_SERVICE_TYPE": "05",
-  "EKYC_SCANNER_CODE": ""
+  "EKYC_SCANNER_CODE": "",
+  "ENABLE_BE_ERROR_CODE": false
 }
