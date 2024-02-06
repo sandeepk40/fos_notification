@@ -39,6 +39,8 @@
   "MPIN_EXPIRY_DAYS": 30,
   "MAX_PAN_RETRY_ALLOWED": 3,
   "PAN_RETRY_TIMER": 60,
+  "MAX_POI_OCR_RETRY_ALLOWED": 3,
+  "MAX_POA_OCR_RETRY_ALLOWED": 3,
   "MAX_ALLOWED_SELECTION_PROBABLE_MATCH": 5,
   "IHM_RECEIPTING_URL": "https://lms-dev-api.mahindrafinance.in/receipting-ui/login",
   "EKYC_AUTH_URL": "https://sandbox-ekyc.syntizen.com/api/auakuaclientgateway/auth",
