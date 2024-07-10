@@ -121,11 +121,11 @@ class NotificationsPlugin : FlutterPlugin, ActivityAware, MethodCallHandler, Plu
     }
 
     override fun onDetachedFromActivityForConfigChanges() {
-        TODO("Not yet implemented")
+        
     }
 
     override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) {
-        TODO("Not yet implemented")
+        T
     }
 
     override fun onDetachedFromActivity() {
