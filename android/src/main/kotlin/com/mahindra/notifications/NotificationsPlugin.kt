@@ -125,7 +125,7 @@ class NotificationsPlugin : FlutterPlugin, ActivityAware, MethodCallHandler, Plu
     }
 
     override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) {
-        T
+        
     }
 
     override fun onDetachedFromActivity() {
