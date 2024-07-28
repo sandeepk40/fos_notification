@@ -25,6 +25,7 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler
 import io.flutter.plugin.common.MethodChannel.Result
 import io.flutter.plugin.common.PluginRegistry
+import android.app.NotificationManager
 
 
 /** NotificationsPlugin */
@@ -48,9 +49,11 @@ class NotificationsPlugin : FlutterPlugin, ActivityAware, MethodCallHandler, Plu
             }
 
             override fun onActivityResumed(activity: Activity) {
-                if (activity.intent.extras != null) {
-                    val pnsData = intentExtrasToPnsData(activity.intent)
-                    channel.invokeMethod("didReceiveNotification", pnsData)
+                //Added to clear notification tray on 10-07-24 by Vidya Parab
+                if(activity != null) {
+                    val notificationManager =
+                        activity.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                    notificationManager.cancelAll()
                 }
             }
 
@@ -121,11 +124,11 @@ class NotificationsPlugin : FlutterPlugin, ActivityAware, MethodCallHandler, Plu
     }
 
     override fun onDetachedFromActivityForConfigChanges() {
-        TODO("Not yet implemented")
+        
     }
 
     override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) {
-        TODO("Not yet implemented")
+        
     }
 
     override fun onDetachedFromActivity() {
