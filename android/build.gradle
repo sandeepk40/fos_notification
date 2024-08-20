@@ -47,5 +47,4 @@ android {
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation 'com.google.firebase:firebase-messaging-ktx:23.1.2'
-    implementation 'com.gemalto.jp2:jp2-android:1.0'
 }
